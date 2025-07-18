@@ -7,6 +7,135 @@ import { PiggyBank, Recycle, Users, MapPin, Store, Filter } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
 
+// Componente SVG futurista juvenil
+const FuturisticHeroImage = () => {
+  return (
+    <svg
+      width="400"
+      height="400"
+      viewBox="0 0 400 400"
+      className="w-full h-auto max-w-md hover:scale-105 transition-transform duration-700"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <defs>
+        <linearGradient id="primaryGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FF6B35" />
+          <stop offset="100%" stopColor="#5DD9C4" />
+        </linearGradient>
+        <linearGradient id="accentGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor="#FFD23F" />
+          <stop offset="100%" stopColor="#FF6B35" />
+        </linearGradient>
+        <filter id="glow">
+          <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+          <feMerge> 
+            <feMergeNode in="coloredBlur"/>
+            <feMergeNode in="SourceGraphic"/>
+          </feMerge>
+        </filter>
+      </defs>
+      
+      {/* Fondo con formas flotantes */}
+      <circle cx="100" cy="80" r="30" fill="url(#primaryGradient)" opacity="0.2" className="animate-pulse">
+        <animateTransform
+          attributeName="transform"
+          type="translate"
+          values="0,0; 10,5; 0,0"
+          dur="4s"
+          repeatCount="indefinite"
+        />
+      </circle>
+      
+      <rect x="320" y="150" width="40" height="40" rx="8" fill="url(#accentGradient)" opacity="0.3" className="animate-pulse">
+        <animateTransform
+          attributeName="transform"
+          type="rotate"
+          values="0 340 170; 360 340 170"
+          dur="8s"
+          repeatCount="indefinite"
+        />
+      </rect>
+      
+      {/* Smartphone principal */}
+      <rect x="150" y="80" width="100" height="180" rx="20" fill="#1a1a1a" stroke="url(#primaryGradient)" strokeWidth="2" filter="url(#glow)"/>
+      
+      {/* Pantalla del smartphone */}
+      <rect x="160" y="100" width="80" height="140" rx="10" fill="#000" />
+      
+      {/* Interfaz de la app */}
+      <rect x="170" y="110" width="60" height="8" rx="4" fill="url(#primaryGradient)" opacity="0.8" />
+      <rect x="170" y="125" width="40" height="6" rx="3" fill="url(#accentGradient)" opacity="0.6" />
+      
+      {/* Tarjetas de productos */}
+      <rect x="170" y="140" width="60" height="35" rx="8" fill="url(#primaryGradient)" opacity="0.9" />
+      <rect x="170" y="180" width="60" height="35" rx="8" fill="url(#accentGradient)" opacity="0.9" />
+      
+      {/* Iconos flotantes alrededor */}
+      <circle cx="80" cy="200" r="20" fill="url(#primaryGradient)" opacity="0.7" filter="url(#glow)">
+        <animateTransform
+          attributeName="transform"
+          type="translate"
+          values="0,0; 0,-10; 0,0"
+          dur="3s"
+          repeatCount="indefinite"
+        />
+      </circle>
+      <text x="80" y="206" textAnchor="middle" fill="white" fontSize="16" fontWeight="bold">€</text>
+      
+      <circle cx="320" cy="250" r="18" fill="url(#accentGradient)" opacity="0.7" filter="url(#glow)">
+        <animateTransform
+          attributeName="transform"
+          type="translate"
+          values="0,0; 5,0; 0,0"
+          dur="2.5s"
+          repeatCount="indefinite"
+        />
+      </circle>
+      <text x="320" y="256" textAnchor="middle" fill="white" fontSize="14" fontWeight="bold">%</text>
+      
+      <circle cx="120" cy="320" r="15" fill="#5DD9C4" opacity="0.8" filter="url(#glow)">
+        <animateTransform
+          attributeName="transform"
+          type="translate"
+          values="0,0; -5,5; 0,0"
+          dur="4s"
+          repeatCount="indefinite"
+        />
+      </circle>
+      <text x="120" y="326" textAnchor="middle" fill="white" fontSize="12" fontWeight="bold">🛒</text>
+      
+      {/* Efectos de partículas */}
+      <circle cx="60" cy="120" r="3" fill="url(#primaryGradient)" opacity="0.6">
+        <animate attributeName="opacity" values="0.6;0.2;0.6" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="340" cy="100" r="2" fill="url(#accentGradient)" opacity="0.5">
+        <animate attributeName="opacity" values="0.5;0.1;0.5" dur="1.5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="300" cy="320" r="4" fill="#5DD9C4" opacity="0.7">
+        <animate attributeName="opacity" values="0.7;0.3;0.7" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      
+      {/* Ondas de señal */}
+      <circle cx="200" cy="60" r="15" fill="none" stroke="url(#primaryGradient)" strokeWidth="2" opacity="0.4">
+        <animate attributeName="r" values="15;25;15" dur="2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.4;0.1;0.4" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="200" cy="60" r="20" fill="none" stroke="url(#accentGradient)" strokeWidth="1" opacity="0.3">
+        <animate attributeName="r" values="20;30;20" dur="2s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.3;0.05;0.3" dur="2s" repeatCount="indefinite"/>
+      </circle>
+      
+      {/* Texto futurista */}
+      <text x="200" y="350" textAnchor="middle" fill="url(#primaryGradient)" fontSize="18" fontWeight="bold" opacity="0.8">
+        DESCUENTRO
+      </text>
+      <text x="200" y="370" textAnchor="middle" fill="#5DD9C4" fontSize="12" opacity="0.6">
+        EL FUTURO DE LAS OFERTAS
+      </text>
+    </svg>
+  );
+};
+
 export default function Home() {
   const { data: products = [], isLoading } = useQuery({
     queryKey: ['/api/products'],
@@ -59,33 +188,43 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="py-16 px-4">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h1 className="text-5xl md:text-6xl font-bold text-neutral mb-6 font-poppins">
-              Encuentra las mejores <span className="text-primary">ofertas</span> cerca de ti
-            </h1>
-            <p className="text-xl text-gray-600 mb-8 max-w-2xl mx-auto">
-              Descubre productos próximos a vencer con grandes descuentos. Ahorra dinero mientras ayudas a reducir el desperdicio.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link href="/map">
-                <Button size="lg" className="gradient-primary text-white font-semibold">
-                  <MapPin className="w-5 h-5 mr-2" />
-                  Explorar Ofertas Cerca
-                </Button>
-              </Link>
-              <Link href="/supplier-dashboard">
-                <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white">
-                  <Store className="w-5 h-5 mr-2" />
-                  Soy Comercio
-                </Button>
-              </Link>
+      <section className="py-16 px-4 relative overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-primary/5 via-secondary/5 to-accent/5"></div>
+        <div className="max-w-7xl mx-auto relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div className="text-left">
+              <h1 className="text-5xl md:text-6xl font-bold text-neutral mb-6 font-poppins leading-tight">
+                Encuentra las mejores <span className="text-primary">ofertas</span> cerca de ti
+              </h1>
+              <p className="text-xl text-gray-600 mb-8 max-w-xl">
+                Descubre productos próximos a vencer con grandes descuentos. Ahorra dinero mientras ayudas a reducir el desperdicio.
+              </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <Link href="/map">
+                  <Button size="lg" className="gradient-primary text-white font-semibold hover:scale-105 transition-transform">
+                    <MapPin className="w-5 h-5 mr-2" />
+                    Explorar Ofertas Cerca
+                  </Button>
+                </Link>
+                <Link href="/supplier-dashboard">
+                  <Button size="lg" variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white hover:scale-105 transition-all">
+                    <Store className="w-5 h-5 mr-2" />
+                    Soy Comercio
+                  </Button>
+                </Link>
+              </div>
+            </div>
+            <div className="flex justify-center">
+              <div className="relative">
+                <FuturisticHeroImage />
+                <div className="absolute -top-4 -right-4 w-20 h-20 bg-accent rounded-full blur-xl opacity-50 animate-pulse"></div>
+                <div className="absolute -bottom-4 -left-4 w-16 h-16 bg-secondary rounded-full blur-lg opacity-40 animate-pulse delay-1000"></div>
+              </div>
             </div>
           </div>
-
+          
           {/* Stats Cards */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-16">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16">
             <StatsCard
               title="Ahorros Totales"
               value="€25,000"
@@ -112,13 +251,17 @@ export default function Home() {
       </section>
 
       {/* Live Deals Section */}
-      <section className="py-16 px-4 bg-white">
-        <div className="max-w-7xl mx-auto">
+      <section className="py-16 px-4 bg-gradient-to-br from-gray-50 to-white relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(255,107,53,0.1),transparent_70%)]"></div>
+        <div className="max-w-7xl mx-auto relative z-10">
           <div className="flex items-center justify-between mb-12">
-            <h2 className="text-4xl font-bold text-neutral font-poppins">Ofertas en Vivo</h2>
+            <div>
+              <h2 className="text-4xl font-bold text-neutral font-poppins mb-2">Ofertas en Vivo</h2>
+              <p className="text-lg text-gray-600">Descubre las mejores ofertas actualizadas en tiempo real</p>
+            </div>
             <div className="flex items-center space-x-4">
               <Select>
-                <SelectTrigger className="w-48">
+                <SelectTrigger className="w-48 hover:shadow-lg transition-shadow">
                   <SelectValue placeholder="Todos los productos" />
                 </SelectTrigger>
                 <SelectContent>
@@ -128,7 +271,7 @@ export default function Home() {
                   <SelectItem value="medicine">Medicamentos</SelectItem>
                 </SelectContent>
               </Select>
-              <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white">
+              <Button variant="outline" className="border-primary text-primary hover:bg-primary hover:text-white hover:scale-105 transition-all shadow-lg">
                 <Filter className="w-4 h-4 mr-2" />
                 Filtros
               </Button>
@@ -137,65 +280,99 @@ export default function Home() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {mockDeals.map((deal, index) => (
-              <DealCard
+              <div
                 key={deal.id}
-                product={deal}
-                supplier={mockSuppliers[index]}
-                onCreateAlert={() => {
-                  // Handle create alert
+                className="group relative transform hover:scale-105 transition-all duration-300"
+                style={{
+                  animationDelay: `${index * 0.1}s`,
+                  animation: `fadeInUp 0.6s ease-out ${index * 0.1}s both`
                 }}
-              />
+              >
+                <div className="absolute inset-0 bg-gradient-to-r from-primary/20 to-secondary/20 rounded-lg blur opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <DealCard
+                  product={deal}
+                  supplier={mockSuppliers[index]}
+                  onCreateAlert={() => {
+                    // Handle create alert
+                  }}
+                />
+              </div>
             ))}
           </div>
         </div>
       </section>
 
       {/* Footer */}
-      <footer className="bg-neutral text-white py-12 px-4">
-        <div className="max-w-7xl mx-auto">
+      <footer className="bg-gradient-to-br from-neutral via-gray-900 to-black text-white py-12 px-4 relative overflow-hidden">
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_30%,rgba(255,107,53,0.1),transparent_50%)]"></div>
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_80%,rgba(93,217,196,0.1),transparent_50%)]"></div>
+        
+        <div className="max-w-7xl mx-auto relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-            <div>
-              <div className="flex items-center space-x-2 mb-4">
-                <div className="w-8 h-8 gradient-primary rounded-lg flex items-center justify-center">
-                  <Store className="text-white w-4 h-4" />
+            <div className="col-span-1 md:col-span-2">
+              <div className="flex items-center space-x-3 mb-6">
+                <div className="w-10 h-10 gradient-primary rounded-xl flex items-center justify-center shadow-lg">
+                  <Store className="text-white w-5 h-5" />
                 </div>
-                <span className="text-xl font-bold font-poppins">Descuentro</span>
+                <div>
+                  <span className="text-2xl font-bold font-poppins bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+                    Descuentro
+                  </span>
+                  <p className="text-sm text-gray-400">El futuro de las ofertas</p>
+                </div>
               </div>
-              <p className="text-gray-400">Encuentra las mejores ofertas y ayuda a reducir el desperdicio de alimentos.</p>
-            </div>
-            <div>
-              <h4 className="font-semibold mb-4">Para Usuarios</h4>
-              <ul className="space-y-2 text-gray-400">
-                <li><a href="#" className="hover:text-white transition-colors">Cómo funciona</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Descargar app</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Soporte</a></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold mb-4">Para Comercios</h4>
-              <ul className="space-y-2 text-gray-400">
-                <li><a href="#" className="hover:text-white transition-colors">Únete a nosotros</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Dashboard</a></li>
-                <li><a href="#" className="hover:text-white transition-colors">Precios</a></li>
-              </ul>
-            </div>
-            <div>
-              <h4 className="font-semibold mb-4">Síguenos</h4>
+              <p className="text-gray-300 mb-6 max-w-md">
+                Encuentra las mejores ofertas y ayuda a reducir el desperdicio de alimentos. 
+                Conectamos comunidades con comercios locales para un consumo más inteligente.
+              </p>
               <div className="flex space-x-4">
-                <Button variant="ghost" size="sm" className="w-10 h-10 bg-gray-700 hover:bg-primary">
-                  <i className="fab fa-facebook"></i>
-                </Button>
-                <Button variant="ghost" size="sm" className="w-10 h-10 bg-gray-700 hover:bg-primary">
-                  <i className="fab fa-twitter"></i>
-                </Button>
-                <Button variant="ghost" size="sm" className="w-10 h-10 bg-gray-700 hover:bg-primary">
-                  <i className="fab fa-instagram"></i>
+                <Button className="gradient-primary hover:scale-105 transition-all shadow-lg">
+                  <MapPin className="w-4 h-4 mr-2" />
+                  Explorar Ahora
                 </Button>
               </div>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold mb-4 text-lg">Para Usuarios</h4>
+              <ul className="space-y-3 text-gray-400">
+                <li><a href="#" className="hover:text-primary transition-colors flex items-center group">
+                  <span className="group-hover:translate-x-1 transition-transform">Cómo funciona</span>
+                </a></li>
+                <li><a href="#" className="hover:text-primary transition-colors flex items-center group">
+                  <span className="group-hover:translate-x-1 transition-transform">Descargar app</span>
+                </a></li>
+                <li><a href="#" className="hover:text-primary transition-colors flex items-center group">
+                  <span className="group-hover:translate-x-1 transition-transform">Soporte</span>
+                </a></li>
+              </ul>
+            </div>
+            
+            <div>
+              <h4 className="font-semibold mb-4 text-lg">Para Comercios</h4>
+              <ul className="space-y-3 text-gray-400">
+                <li><a href="#" className="hover:text-secondary transition-colors flex items-center group">
+                  <span className="group-hover:translate-x-1 transition-transform">Únete a nosotros</span>
+                </a></li>
+                <li><a href="#" className="hover:text-secondary transition-colors flex items-center group">
+                  <span className="group-hover:translate-x-1 transition-transform">Dashboard</span>
+                </a></li>
+                <li><a href="#" className="hover:text-secondary transition-colors flex items-center group">
+                  <span className="group-hover:translate-x-1 transition-transform">Precios</span>
+                </a></li>
+              </ul>
             </div>
           </div>
-          <div className="border-t border-gray-700 mt-8 pt-8 text-center text-gray-400">
-            <p>&copy; 2024 Descuentro. Todos los derechos reservados.</p>
+          
+          <div className="border-t border-gray-700/50 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+            <p className="text-gray-400 text-sm">
+              &copy; 2024 Descuentro. Todos los derechos reservados.
+            </p>
+            <div className="flex space-x-6 mt-4 md:mt-0">
+              <a href="#" className="text-gray-400 hover:text-white transition-colors">Privacidad</a>
+              <a href="#" className="text-gray-400 hover:text-white transition-colors">Términos</a>
+              <a href="#" className="text-gray-400 hover:text-white transition-colors">Cookies</a>
+            </div>
           </div>
         </div>
       </footer>
