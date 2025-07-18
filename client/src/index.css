@@ -1,0 +1,177 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(0, 0%, 100%);
+  --foreground: hsl(210, 40%, 22%);
+  --muted: hsl(210, 40%, 98%);
+  --muted-foreground: hsl(215, 16%, 47%);
+  --popover: hsl(0, 0%, 100%);
+  --popover-foreground: hsl(210, 40%, 22%);
+  --card: hsl(0, 0%, 100%);
+  --card-foreground: hsl(210, 40%, 22%);
+  --border: hsl(214, 32%, 91%);
+  --input: hsl(214, 32%, 91%);
+  --primary: hsl(16, 100%, 59%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(177, 49%, 60%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --accent: hsl(48, 100%, 68%);
+  --accent-foreground: hsl(210, 40%, 22%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --success: hsl(122, 39%, 49%);
+  --success-foreground: hsl(0, 0%, 100%);
+  --warning: hsl(36, 100%, 50%);
+  --warning-foreground: hsl(0, 0%, 100%);
+  --neutral: hsl(210, 40%, 22%);
+  --neutral-foreground: hsl(0, 0%, 100%);
+  --ring: hsl(16, 100%, 59%);
+  --radius: 0.5rem;
+}
+
+.dark {
+  --background: hsl(222, 84%, 5%);
+  --foreground: hsl(210, 40%, 98%);
+  --muted: hsl(217, 32%, 17%);
+  --muted-foreground: hsl(215, 20%, 65%);
+  --popover: hsl(222, 84%, 5%);
+  --popover-foreground: hsl(210, 40%, 98%);
+  --card: hsl(222, 84%, 5%);
+  --card-foreground: hsl(210, 40%, 98%);
+  --border: hsl(217, 32%, 17%);
+  --input: hsl(217, 32%, 17%);
+  --primary: hsl(16, 100%, 59%);
+  --primary-foreground: hsl(0, 0%, 100%);
+  --secondary: hsl(177, 49%, 60%);
+  --secondary-foreground: hsl(0, 0%, 100%);
+  --accent: hsl(48, 100%, 68%);
+  --accent-foreground: hsl(210, 40%, 22%);
+  --destructive: hsl(0, 62%, 30%);
+  --destructive-foreground: hsl(0, 0%, 100%);
+  --success: hsl(122, 39%, 49%);
+  --success-foreground: hsl(0, 0%, 100%);
+  --warning: hsl(36, 100%, 50%);
+  --warning-foreground: hsl(0, 0%, 100%);
+  --neutral: hsl(210, 40%, 22%);
+  --neutral-foreground: hsl(0, 0%, 100%);
+  --ring: hsl(16, 100%, 59%);
+  --radius: 0.5rem;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-inter antialiased bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .glass-effect {
+    backdrop-filter: blur(16px) saturate(180%);
+    background-color: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.125);
+  }
+  
+  .glass-dark {
+    backdrop-filter: blur(16px) saturate(180%);
+    background-color: rgba(44, 62, 80, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.125);
+  }
+  
+  .gradient-primary {
+    background: linear-gradient(135deg, hsl(16, 100%, 59%) 0%, hsl(0, 84%, 60%) 100%);
+  }
+  
+  .gradient-secondary {
+    background: linear-gradient(135deg, hsl(177, 49%, 60%) 0%, hsl(177, 49%, 55%) 100%);
+  }
+  
+  .gradient-accent {
+    background: linear-gradient(135deg, hsl(48, 100%, 68%) 0%, hsl(36, 100%, 50%) 100%);
+  }
+  
+  .gradient-success {
+    background: linear-gradient(135deg, hsl(122, 39%, 49%) 0%, hsl(122, 39%, 44%) 100%);
+  }
+  
+  .gradient-warning {
+    background: linear-gradient(135deg, hsl(36, 100%, 50%) 0%, hsl(36, 100%, 45%) 100%);
+  }
+  
+  .gradient-neutral {
+    background: linear-gradient(135deg, hsl(210, 40%, 22%) 0%, hsl(210, 40%, 18%) 100%);
+  }
+  
+  .pulse-animation {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+  
+  .fade-in {
+    animation: fadeIn 0.5s ease-in-out;
+  }
+  
+  @keyframes fadeIn {
+    from { 
+      opacity: 0; 
+      transform: translateY(20px); 
+    }
+    to { 
+      opacity: 1; 
+      transform: translateY(0); 
+    }
+  }
+  
+  .notification-badge {
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: hsl(0, 84%, 60%);
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+  }
+  
+  .stats-card {
+    @apply bg-white dark:bg-card rounded-2xl shadow-lg p-6 border-l-4 transition-all hover:shadow-xl;
+  }
+  
+  .stats-card.primary {
+    @apply border-l-primary;
+  }
+  
+  .stats-card.secondary {
+    @apply border-l-secondary;
+  }
+  
+  .stats-card.accent {
+    @apply border-l-accent;
+  }
+  
+  .stats-card.success {
+    border-left-color: hsl(var(--success));
+  }
+  
+  .stats-card.warning {
+    border-left-color: hsl(var(--warning));
+  }
+}
+
+/* Font families */
+.font-inter {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+.font-poppins {
+  font-family: 'Poppins', system-ui, -apple-system, sans-serif;
+}
