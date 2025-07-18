@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { StatsCard } from "@/components/stats-card";
 import { DealCard } from "@/components/deal-card";
-import { PiggyBank, Recycle, Users, MapPin, Store, Filter } from "lucide-react";
+import { PiggyBank, Recycle, Users, MapPin, Store, Filter, ShoppingCart } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "wouter";
 
@@ -66,43 +66,94 @@ const FuturisticHeroImage = () => {
       <rect x="170" y="110" width="60" height="8" rx="4" fill="url(#primaryGradient)" opacity="0.8" />
       <rect x="170" y="125" width="40" height="6" rx="3" fill="url(#accentGradient)" opacity="0.6" />
       
-      {/* Tarjetas de productos */}
+      {/* Productos apetitosos en pantalla */}
+      {/* Tarjeta de fresas */}
       <rect x="170" y="140" width="60" height="35" rx="8" fill="url(#primaryGradient)" opacity="0.9" />
+      <circle cx="185" cy="155" r="5" fill="#ff4444"/>
+      <circle cx="190" cy="150" r="3" fill="#ff6666"/>
+      <circle cx="195" cy="155" r="4" fill="#ff5555"/>
+      <text x="210" y="155" fontSize="8" fill="white" fontWeight="bold">-60%</text>
+      <text x="175" y="170" fontSize="6" fill="white">Fresas</text>
+      
+      {/* Tarjeta de pan */}
       <rect x="170" y="180" width="60" height="35" rx="8" fill="url(#accentGradient)" opacity="0.9" />
+      <ellipse cx="190" cy="195" rx="12" ry="6" fill="#d4a574"/>
+      <ellipse cx="185" cy="192" rx="2" ry="1" fill="#e6b888"/>
+      <ellipse cx="195" cy="192" rx="2" ry="1" fill="#e6b888"/>
+      <text x="210" y="195" fontSize="8" fill="white" fontWeight="bold">-40%</text>
+      <text x="175" y="210" fontSize="6" fill="white">Pan</text>
       
-      {/* Iconos flotantes alrededor */}
-      <circle cx="80" cy="200" r="20" fill="url(#primaryGradient)" opacity="0.7" filter="url(#glow)">
-        <animateTransform
-          attributeName="transform"
-          type="translate"
-          values="0,0; 0,-10; 0,0"
-          dur="3s"
-          repeatCount="indefinite"
-        />
-      </circle>
-      <text x="80" y="206" textAnchor="middle" fill="white" fontSize="16" fontWeight="bold">€</text>
+      {/* Comida apetitosa flotante */}
+      {/* Pizza slice */}
+      <g>
+        <circle cx="80" cy="200" r="20" fill="url(#primaryGradient)" opacity="0.8" filter="url(#glow)">
+          <animateTransform
+            attributeName="transform"
+            type="translate"
+            values="0,0; 0,-10; 0,0"
+            dur="3s"
+            repeatCount="indefinite"
+          />
+        </circle>
+        <path d="M 70 200 Q 80 185 90 200 L 80 210 Z" fill="#ff6b35"/>
+        <circle cx="75" cy="195" r="2" fill="#ff0000"/>
+        <circle cx="85" cy="197" r="1.5" fill="#ffff00"/>
+        <text x="80" y="235" textAnchor="middle" fill="white" fontSize="10" fontWeight="bold">-50%</text>
+      </g>
       
-      <circle cx="320" cy="250" r="18" fill="url(#accentGradient)" opacity="0.7" filter="url(#glow)">
-        <animateTransform
-          attributeName="transform"
-          type="translate"
-          values="0,0; 5,0; 0,0"
-          dur="2.5s"
-          repeatCount="indefinite"
-        />
-      </circle>
-      <text x="320" y="256" textAnchor="middle" fill="white" fontSize="14" fontWeight="bold">%</text>
+      {/* Hamburger */}
+      <g>
+        <circle cx="320" cy="250" r="18" fill="url(#accentGradient)" opacity="0.8" filter="url(#glow)">
+          <animateTransform
+            attributeName="transform"
+            type="translate"
+            values="0,0; 5,0; 0,0"
+            dur="2.5s"
+            repeatCount="indefinite"
+          />
+        </circle>
+        <ellipse cx="320" cy="245" rx="10" ry="3" fill="#d4a574"/>
+        <rect x="312" y="248" width="16" height="3" fill="#8b4513"/>
+        <rect x="312" y="252" width="16" height="2" fill="#228b22"/>
+        <ellipse cx="320" cy="255" rx="10" ry="3" fill="#d4a574"/>
+        <text x="320" y="275" textAnchor="middle" fill="white" fontSize="10" fontWeight="bold">-35%</text>
+      </g>
       
-      <circle cx="120" cy="320" r="15" fill="#5DD9C4" opacity="0.8" filter="url(#glow)">
-        <animateTransform
-          attributeName="transform"
-          type="translate"
-          values="0,0; -5,5; 0,0"
-          dur="4s"
-          repeatCount="indefinite"
-        />
-      </circle>
-      <text x="120" y="326" textAnchor="middle" fill="white" fontSize="12" fontWeight="bold">🛒</text>
+      {/* Ice cream */}
+      <g>
+        <circle cx="120" cy="320" r="15" fill="#5DD9C4" opacity="0.8" filter="url(#glow)">
+          <animateTransform
+            attributeName="transform"
+            type="translate"
+            values="0,0; -5,5; 0,0"
+            dur="4s"
+            repeatCount="indefinite"
+          />
+        </circle>
+        <ellipse cx="120" cy="315" rx="6" ry="8" fill="#ffb6c1"/>
+        <ellipse cx="120" cy="310" rx="5" ry="6" fill="#87ceeb"/>
+        <rect x="118" y="320" width="4" height="8" fill="#deb887"/>
+        <text x="120" y="345" textAnchor="middle" fill="white" fontSize="10" fontWeight="bold">-25%</text>
+      </g>
+      
+      {/* Donut */}
+      <g>
+        <circle cx="60" cy="150" r="12" fill="url(#primaryGradient)" opacity="0.7" filter="url(#glow)">
+          <animateTransform
+            attributeName="transform"
+            type="rotate"
+            values="0 60 150; 360 60 150"
+            dur="6s"
+            repeatCount="indefinite"
+          />
+        </circle>
+        <circle cx="60" cy="150" r="8" fill="#deb887"/>
+        <circle cx="60" cy="150" r="3" fill="transparent"/>
+        <circle cx="57" cy="147" r="1" fill="#ff69b4"/>
+        <circle cx="63" cy="148" r="1" fill="#00ff00"/>
+        <circle cx="59" cy="153" r="1" fill="#ffff00"/>
+        <text x="60" y="175" textAnchor="middle" fill="white" fontSize="9" fontWeight="bold">-45%</text>
+      </g>
       
       {/* Efectos de partículas */}
       <circle cx="60" cy="120" r="3" fill="url(#primaryGradient)" opacity="0.6">
@@ -311,11 +362,11 @@ export default function Home() {
           <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
             <div className="col-span-1 md:col-span-2">
               <div className="flex items-center space-x-3 mb-6">
-                <div className="w-10 h-10 gradient-primary rounded-xl flex items-center justify-center shadow-lg">
-                  <Store className="text-white w-5 h-5" />
+                <div className="w-10 h-10 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center shadow-lg">
+                  <ShoppingCart className="text-white w-5 h-5" />
                 </div>
                 <div>
-                  <span className="text-2xl font-bold font-poppins bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">
+                  <span className="text-2xl font-bold font-poppins bg-gradient-to-r from-purple-400 to-pink-400 bg-clip-text text-transparent">
                     Descuentro
                   </span>
                   <p className="text-sm text-gray-400">El futuro de las ofertas</p>
